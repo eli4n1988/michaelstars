@@ -87,7 +87,7 @@ function App() {
   if (role === 'teacher') {
     if (isTeacher) return <TeacherApp onLogout={handleLogout} inviteCode={inviteCode} />;
     // A personal link carries the code (the real key), so skip the password screen
-    if (inviteCode) return <AutoTeacherLogin onLogin={loginTeacher} onFallback={() => setRole('teacher')} />;
+    if (inviteCode) return <AutoTeacherLogin onLogin={loginTeacher} />;
     return <TeacherLogin onLogin={loginTeacher} onBack={() => setRole(null)} />;
   }
 
@@ -116,7 +116,7 @@ function App() {
 
 // ─── Signs a teacher in automatically when opened from a personal link ─────
 
-function AutoTeacherLogin({ onLogin, onFallback }: { onLogin: () => Promise<void>; onFallback: () => void }) {
+function AutoTeacherLogin({ onLogin }: { onLogin: () => Promise<void> }) {
   const [failed, setFailed] = useState(false);
   const started = useRef(false);
 
@@ -137,7 +137,6 @@ function AutoTeacherLogin({ onLogin, onFallback }: { onLogin: () => Promise<void
             <h2>😕 לא הצלחנו להתחבר</h2>
             <p>בדקו את חיבור האינטרנט ונסו שוב</p>
             <button className="onboarding-btn" onClick={() => window.location.reload()}>נסו שוב</button>
-            <button className="modal-cancel" onClick={onFallback}>כניסה עם שם משתמש</button>
           </>
         ) : (
           <h2>⭐ מתחבר...</h2>

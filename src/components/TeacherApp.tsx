@@ -97,6 +97,20 @@ export function TeacherApp({ onLogout, inviteCode }: TeacherAppProps) {
       .finally(() => setAutoJoin('done'));
   }, [inviteCode]);
 
+  // Keep the student's code in the address, so a reload, a bookmark or a home-screen
+  // icon reconnects by itself even after Safari wipes the site's storage (it does so
+  // after 7 days without a visit)
+  const activeCode =
+    links.find((l) => l.childId === activeId)?.code ?? (links.length === 1 ? links[0].code : undefined);
+  useEffect(() => {
+    if (!activeCode) return;
+    const wanted = `#teacher/${activeCode}`;
+    if (window.location.hash !== wanted) {
+      const { pathname, search } = window.location;
+      window.history.replaceState(null, '', `${pathname}${search}${wanted}`);
+    }
+  }, [activeCode]);
+
   if (autoJoin === 'running') {
     return (
       <div className="onboarding">
